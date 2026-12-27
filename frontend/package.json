@@ -1,0 +1,42 @@
+{
+  "name": "xulan-asset-platform-frontend",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "typecheck": "vue-tsc --noEmit -p tsconfig.app.json",
+    "build": "vue-tsc --noEmit -p tsconfig.app.json && vite build",
+    "preview": "vite preview --host 127.0.0.1 --port 5180",
+    "test:unit": "vitest run",
+    "format:check": "prettier --check \"src/**/*.{ts,vue,css}\" \"index.html\""
+  },
+  "dependencies": {
+    "lucide-vue-next": "^0.511.0",
+    "pdfjs-dist": "6.5.438",
+    "vue": "^3.5.13",
+    "vue-router": "^4.5.0"
+  },
+  "devDependencies": {
+    "@vitejs/plugin-vue": "^5.2.3",
+    "@vue/test-utils": "^2.4.6",
+    "happy-dom": "^21.0.4",
+    "prettier": "^3.5.3",
+    "typescript": "^5.8.2",
+    "vite": "^6.2.5",
+    "vitest": "^5.1.2",
+    "vue-tsc": "^3.4.5"
+  },
+  "engines": {
+    "node": "^22.13.0 || ^24.0.0 || >=26.0.0"
+  },
+  "overrides": {
+    "js-beautify": {
+      "nopt": "^9.0.0",
+      "glob": "^14.0.6",
+      "editorconfig": {
+        "minimatch": "^11.0.8"
+      }
+    }
+  }
+}

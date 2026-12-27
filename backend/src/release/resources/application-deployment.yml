@@ -1,0 +1,58 @@
+# Only packaged by the release profile. No credentials or demo state in the JAR.
+spring:
+  data:
+    redis:
+      username: ${REDIS_USERNAME:}
+      ssl:
+        enabled: ${REDIS_TLS:true}
+  lifecycle:
+    timeout-per-shutdown-phase: 45s
+server:
+  forward-headers-strategy: native
+  tomcat:
+    remoteip:
+      internal-proxies: '127\.0\.0\.1|0:0:0:0:0:0:0:1|::1'
+      remote-ip-header: X-Forwarded-For
+      protocol-header: X-Forwarded-Proto
+  compression:
+    enabled: true
+    mime-types: application/javascript,text/javascript,text/css,text/html,application/json,image/svg+xml
+    min-response-size: 2048
+management:
+  server:
+    address: 127.0.0.1
+    port: ${OPS_PORT:9791}
+    ssl:
+      enabled: false
+  endpoints:
+    web:
+      exposure:
+        include: health,prometheus
+    access:
+      default: none
+  endpoint:
+    health:
+      access: read-only
+      show-details: never
+      probes:
+        enabled: true
+      group:
+        readiness:
+          include: readinessState,db,diskSpace
+    prometheus:
+      access: read-only
+  health:
+    diskspace:
+      path: ${FILE_ROOT}
+      threshold: ${DISK_FREE_FLOOR:256MB}
+  metrics:
+    distribution:
+      percentiles-histogram:
+        http.server.requests: true
+logging:
+  structured:
+    format:
+      console: logstash
+  level:
+    root: INFO
+    org.springframework.web: WARN

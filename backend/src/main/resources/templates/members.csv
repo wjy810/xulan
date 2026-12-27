@@ -1,0 +1,4 @@
+﻿employeeNo,name,departmentCode,jobCode,regionCode,language,managerNo,deviceCodes
+000301,周宁（示例）,SERVICE,ENGINEER,CN,zh,lead,"C200-A,C200-B"
+000302,Alex Park,SERVICE,ENGINEER,EU,en,lead,C200-B
+000303,中村 葵,SERVICE,ENGINEER,JP,ja,lead,M500-S

@@ -1,0 +1,19 @@
+# Local processes, test evidence and secrets
+.runtime/
+交付/
+.env
+.env.*
+!.env.example
+*.log
+node_modules/
+dist/
+target/
+coverage/
+.idea/
+.vscode/
+*.iml
+*.class
+__pycache__/
+*.pyc
+.DS_Store
+Thumbs.db

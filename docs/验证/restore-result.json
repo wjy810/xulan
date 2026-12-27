@@ -1,0 +1,20 @@
+{
+  "time": "2026-12-26T20:40:25.487588+00:00",
+  "tables": 43,
+  "rows": 62299,
+  "receipt": 185,
+  "access_grant": 625,
+  "disabled_file": 33,
+  "retired_scope": 7,
+  "recall": 58,
+  "blob_object": 39,
+  "asset": 10283,
+  "revision_attachment": 18,
+  "backupSeconds": 0.591,
+  "dumpBytes": 16117738,
+  "restoreSeconds": 7.595,
+  "restoreWithDigestSeconds": 8.682,
+  "restoreWithApiSeconds": 15.189,
+  "redisChecks": true,
+  "schemaVersion": 11
+}

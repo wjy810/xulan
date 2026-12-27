@@ -1,0 +1,206 @@
+{
+  "scope": "Local synthetic pilot, no real employee distribution",
+  "schemaVersion": 11,
+  "timeUTC": "2026-12-26T20:42:01.256438+00:00",
+  "backend": {
+    "tests": {
+      "cn.xulan.delivery.DeliveryClockTest": 3,
+      "cn.xulan.delivery.DeliveryRulesTest": 9,
+      "cn.xulan.org.CatalogCacheTest": 4,
+      "cn.xulan.org.DirectoryTest": 10,
+      "cn.xulan.org.MemberImportServiceTest": 3
+    },
+    "skipped": 0,
+    "failures": 0,
+    "errors": 0
+  },
+  "frontend": {
+    "testFiles": 17,
+    "tests": 44,
+    "format": true,
+    "typecheck": true,
+    "build": true,
+    "npmAudit": 0
+  },
+  "api": {
+    "a": [
+      "AT-04 / Q01 scope verified",
+      "AT-01/02/18/19 activation, revocation, last admin verified",
+      "AT-05/06 CSV import verified",
+      "AT-09..17/21 upload, collaboration, version, archives, tenant and folders verified",
+      "PASS stage A HTTP 15d38695"
+    ],
+    "reviews": [
+      "BT-01 independent decisions and concurrency verified",
+      "BT-02/03 independent revisions and translator rounds verified 91fc6279"
+    ],
+    "b": [
+      "V2 approved in three languages, 10 real receipts",
+      "BT-05/08/09/11/31 policy, dates, conflicts, missing recipients and wait-all verified",
+      "BT-06/07/09/25 B-031 preview + initial release matched 12/9/7/2/1/2",
+      "BT-14/15/26 access and signature verified 77.8%, 71.4%, 55.6%, exactly two reminders",
+      "BT-17/19/30 issue resolution, two supplements, unchanged first seven deadlines and close verified",
+      "Q04 CSV reconciled 9 receipts with original approval, supplement approval, file hashes and post-close access",
+      "BT-21 targeted English withdrawal preserved 9 receipts, Chinese/Japanese V3 and A V2",
+      "PASS B-031 c0594a5c batch 181"
+    ],
+    "governance": [
+      "AT-14 reviewer access, blocking annotation and timestamp verified",
+      "B11 / BT-16 stale and parallel retirements, 9 closed, 1 retained, receipt intact",
+      "AT-08 / BT-22 separate grant retained until disable, independent asset with identical bytes preserved",
+      "PASS governance 4b28faf4"
+    ],
+    "edges": [
+      "AT-03/04 cyclic move, in-use device and cross-department access refused",
+      "AT-07 immediate logout and later handover kept draft author and protected content",
+      "BT-10 scheduled job rechecked a transfer: 6 delivered, 2 held, 1 cancelled, 9 original / 8 current",
+      "BT-11 post-approval newcomer excluded and download escalation rejected",
+      "BT-20 one replacement after a departure, 8/9 delivered, no grant for the leaver",
+      "BT-33 one inbox for two scopes, stale signature refused, signed only the remaining device",
+      "BT-24 independent A and B versions, loss of B service stopped only B",
+      "BT-28 ordinary notice, zero signing denominator, no reminders and scoped expiry totals",
+      "BT-04 independent policy versions and new draft with no old preview, approval or receipts",
+      "BT-27 one of two departments exported, replay stable, other user/tenant, changed data, expired ticket and disabled account denied",
+      "BT-32 reassignment removed old access, stale plan rejected, new approval released one",
+      "BT-35 one file disabled before schedule: no new access, all 9 prior grants intact",
+      "PASS edges e3f433fb"
+    ],
+    "boundaries": [
+      "AT-05/06/Q08 both packaged examples contain 3 multilingual text IDs, preflight only",
+      "AT-05/06 XLSX bad rows, cycle, unknown job, duplicate, no partial commit, corrected references and unchanged reimport",
+      "A03 mapped updates only touched selected fields, empty device cell kept bindings, source and manager conflicts rolled back, error CSV owner-scoped",
+      "AT-17 Q01 identical code in two tenants: restricted search, count, audit, detail, preview and download",
+      "AT-18 concurrent mutual disable: exactly one active administrator, last one protected",
+      "A07 / Q01-03 scoped share, idempotency conflict, role and transfer checks block prior work access and decisions",
+      "AT-02/19 two activation issues invalidate the old credential; staff recovery does not restore withdrawn access",
+      "PASS boundaries 57568666"
+    ],
+    "assignments": [
+      "BT-01/32 scoped source, translator and replacement choices checked including a custom role",
+      "AT-04/BT-09/Q01 limited scope, parent department, direct targets and moved employee rechecked for assignment, search, detail and approval",
+      "BT-19 only eligible supplement subset can be approved by a scoped reviewer",
+      "PASS assignments 0f1c4d30"
+    ],
+    "catalog": [
+      "Q01/03 no-store thumbnail, exact [from,to), owner/department/language filters and revocation OK",
+      "AT-09/12/13 selective catalogue edits, skipped owner, stale record, immutable snapshot, idempotency and audit OK",
+      "PASS catalog 0a4a78a2a9"
+    ],
+    "attachments": [
+      "AT-09/14/15 attachment ACL, transaction rollback, DOCX, draft preserve, frozen comparison and review expiry OK",
+      "BT-07 employee receives reading only. PASS attachments 375f4b48"
+    ],
+    "directory": [
+      "AT-04 direct-only and out-of-scope department filters verified",
+      "AT-03/04 hierarchy, leader, role deltas, preview invalidation and current access verified",
+      "A02 product family and device references, stable codes and retirement blockers verified",
+      "PASS directory"
+    ],
+    "recovery": [
+      "AT-20 two members racing for one allocation: one accepted, one rejected, retry after release succeeded",
+      "AT-10/11 bilingual PDF, corrupt file, identical retry and same-name distinct bytes verified",
+      "Q05 same-length object corruption blocked reading and approval, restored bytes verified",
+      "BT-12 concurrent duplicate approvals, injected notification outage, only notice retried; still 7 inboxes/grants",
+      "BT-16/23/30 failed recall notice retried without reopening; copy and correction issues resolved with reasons",
+      "BT-29 interrupted live dispatch; stopped 7 remaining, separately withdrew 2 delivered; no revival",
+      "BT-13 injected inbox rollback, no orphan grant, restarted test API and resumed unfinished row exactly once",
+      "PASS recovery 671d5ec0"
+    ]
+  },
+  "browserFlow": {
+    "scenarios": [
+      "directory",
+      "imports",
+      "catalog",
+      "authoring",
+      "transfers",
+      "concurrent_edits",
+      "compare_revisions",
+      "localization",
+      "distribution",
+      "reports",
+      "wizard",
+      "scale"
+    ],
+    "assertions": [
+      "AT-03/04 directory tree, impact refresh, move, direct members, device blockers and scope verified",
+      "AT-05/06 keyboard import, error rows download, column mapping, invalidation and selected updates OK",
+      "AT-12/13 gallery, combined filters, selected 2 across pages, conflict skipped, original frozen revision protected",
+      "AT-12/14 keyboard create and submit after duplicate, actual PNG, draft refresh, filter and focus restored",
+      "BT-01/Q07 nested keyboard dialogs, safe Escape, focus trap, field error and return verified",
+      "AT-10 throttled byte progress, in-flight cancel and next file OK",
+      "AT-10/11 mixed PDF, local oversize refusal, corrupt history, two content digests, private staged picker and one protected binding",
+      "AT-13/Q02 two editors, 409 diff and copy, safe reload, hidden source preserved, exact timestamp retained",
+      "AT-15 new draft from approved history, changed content comparison, two real previews and immutable old approval",
+      "Q08 Shanghai and Tokyo rendered one instant, two devices for one member, original zeroes, UTF-8 title, filename, digest and UTC export",
+      "BT-09 browser submit and approve after explicit gap confirmation, verified 7 active and 2 held",
+      "BT-14/15/Q07 390 px rendered file, zoom, cancel then explicit sign with one receipt",
+      "BT-16 live revocation during confirmation rejected, old document and sign action removed",
+      "BT-26/27/Q04 three rates, drill to signed/delivered/held/reminder cooldown, scoped CSV matched, stale download refused, past batch and time filter",
+      "BT-05/Q02/Q07 real wizard fields, saved draft with lost response and interrupted preview; retry reused the same ID",
+      "B05/Q10 1,000 users, 20 rows mounted, pagination, filter, leading zeroes and stable preview ID",
+      "B04/Q09 10,000 assets paginated; keyboard search selected the reviewed seed outside the first 100",
+      "PASS browser flow b44b4254"
+    ]
+  },
+  "smoke": {
+    "routesByIdentity": {
+      "owner": 20,
+      "lead": 12,
+      "translator": 5,
+      "admin": 9,
+      "region": 9,
+      "editor": 5,
+      "E001": 7
+    },
+    "expectedDeniedCount": 2,
+    "otherEmployeeDenial": true,
+    "errors": []
+  },
+  "additionalChecks": {
+    "schemaVersion": 11,
+    "afterRestore": true,
+    "api": {
+      "check_edges.py wait_all": [
+        "BT-35 one file disabled before schedule: no new access, all 9 prior grants intact",
+        "BT-30 exception snapshot preserved nine failures, unresolved count, reason, operator and responsible reviewer",
+        "BT-35 revised English, stale preview blocked, new linked approval changed only two bindings and released nine",
+        "PASS edges b9bf9183"
+      ],
+      "check_b.py": [
+        "V2 approved in three languages, 10 real receipts",
+        "BT-05/08/09/11/31 policy, dates, conflicts, missing recipients and wait-all verified",
+        "BT-06/07/09/25 B-031 preview + initial release matched 12/9/7/2/1/2",
+        "BT-14/15/26 access and signature verified 77.8%, 71.4%, 55.6%, exactly two reminders",
+        "BT-17 issue bound to V3 and B, resolution visible only to reporter, read notice did not sign",
+        "BT-17/19/30 issue resolution, two supplements, unchanged first seven deadlines and close verified",
+        "Q04 CSV reconciled 9 receipts with original approval, supplement approval, file hashes and post-close access",
+        "BT-21 targeted English withdrawal preserved 9 receipts, Chinese/Japanese V3 and A V2",
+        "PASS B-031 51ad737a batch 219"
+      ]
+    },
+    "cleanInstall": {
+      "sourceZipVerified": true,
+      "emptyDirectory": true,
+      "frontendInstall": "npm ci",
+      "frontendBuild": true,
+      "backendBuild": true,
+      "freshMigrations": 11,
+      "seedRuns": 2,
+      "demoAssets": 6,
+      "demoBatches": 2,
+      "initialReceipts": 10,
+      "productFamilies": 2,
+      "models": 3,
+      "draftCode": "B-031",
+      "draftStats": [
+        12,
+        9,
+        7,
+        2,
+        1,
+        2
+      ]
+    }
+  }
+}

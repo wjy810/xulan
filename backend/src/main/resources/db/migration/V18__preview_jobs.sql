@@ -1,0 +1,26 @@
+-- Additive. Older previews remain immediately readable without an associated job.
+CREATE TABLE preview_job (
+  id BIGINT NOT NULL AUTO_INCREMENT PRIMARY KEY,
+  tenant_id BIGINT NOT NULL,
+  batch_id BIGINT NOT NULL,
+  batch_version BIGINT NOT NULL,
+  base_preview_id BIGINT,
+  actor_id BIGINT NOT NULL,
+  request_id VARCHAR(80) NOT NULL,
+  status VARCHAR(16) NOT NULL DEFAULT 'QUEUED',
+  attempts INT NOT NULL DEFAULT 0,
+  retry_after DATETIME(3),
+  preview_id BIGINT,
+  candidates INT,
+  error_code VARCHAR(50),
+  hint VARCHAR(240),
+  created_at DATETIME(3) NOT NULL,
+  started_at DATETIME(3),
+  finished_at DATETIME(3),
+  UNIQUE KEY ux_preview_request (tenant_id,actor_id,batch_id,request_id),
+  KEY ix_job_history (tenant_id,batch_id,batch_version,id),
+  KEY ix_preview_recovery (status,retry_after,id),
+  FOREIGN KEY (tenant_id,batch_id) REFERENCES distribution_batch(tenant_id,id),
+  FOREIGN KEY (tenant_id,actor_id) REFERENCES member(tenant_id,id),
+  FOREIGN KEY (tenant_id,preview_id) REFERENCES impact_preview(tenant_id,id)
+);

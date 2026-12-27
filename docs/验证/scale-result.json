@@ -1,0 +1,42 @@
+{
+  "time": "2026-12-26T20:37:22.301231+00:00",
+  "system": "Windows 11",
+  "logicalCpus": 24,
+  "mysql": "8.0.40",
+  "users": 1000,
+  "assets": 10000,
+  "preview": {
+    "batch": 207,
+    "preview": 207,
+    "computeMs": 221.9,
+    "detailMs": 77.0,
+    "candidates": 1000,
+    "doubleSource": 250,
+    "ready": 800,
+    "held": 200,
+    "regionalVisible": 333
+  },
+  "reads": {
+    "workers": 20,
+    "seconds": 2.08,
+    "failed": 0,
+    "list": {
+      "n": 100,
+      "p50ms": 277.8,
+      "p95ms": 399.1,
+      "maxMs": 428.1
+    },
+    "detail": {
+      "n": 100,
+      "p50ms": 113.5,
+      "p95ms": 191.2,
+      "maxMs": 290.8
+    },
+    "all": {
+      "n": 200,
+      "p50ms": 187.0,
+      "p95ms": 377.6,
+      "maxMs": 428.1
+    }
+  }
+}

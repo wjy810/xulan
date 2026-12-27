@@ -1,0 +1,56 @@
+spring:
+  application:
+    name: xulan
+  task:
+    scheduling:
+      pool:
+        size: 4
+  datasource:
+    url: ${DB_URL}
+    username: ${DB_USER}
+    password: ${DB_PASSWORD}
+    hikari:
+      maximum-pool-size: ${DB_POOL:12}
+      connection-init-sql: SET time_zone = '+00:00'
+      transaction-isolation: TRANSACTION_READ_COMMITTED
+  flyway:
+    clean-disabled: true
+  data:
+    redis:
+      host: ${REDIS_HOST:127.0.0.1}
+      port: ${REDIS_PORT:6379}
+      password: ${REDIS_PASSWORD:}
+      timeout: 600ms
+      connect-timeout: 500ms
+      repositories:
+        enabled: false
+  servlet:
+    multipart:
+      max-file-size: 500MB
+      max-request-size: 502MB
+  jackson:
+    time-zone: UTC
+    deserialization:
+      fail-on-unknown-properties: true
+  mvc:
+    problemdetails:
+      enabled: false
+server:
+  address: ${BIND_ADDRESS:127.0.0.1}
+  port: ${PORT:8781}
+  error:
+    include-message: never
+    include-stacktrace: never
+  tomcat:
+    max-swallow-size: 502MB
+  shutdown: graceful
+app:
+  store: ${FILE_ROOT}
+  namespace: ${CACHE_NAMESPACE:xulan-local}
+  secure-cookie: ${SECURE_COOKIE:true}
+  demo: ${DEMO_ENABLED:false}
+  demo-password: ${DEMO_PASSWORD:}
+  scheduler: ${SCHEDULER_ENABLED:true}
+  bootstrap-password: ${BOOTSTRAP_PASSWORD:}
+  bootstrap-code: ${BOOTSTRAP_CODE:}
+  bootstrap-name: ${BOOTSTRAP_NAME:}

@@ -1,0 +1,117 @@
+# One xulan scrape job per deployment/database. Never sum the same database snapshot across replicas.
+groups:
+  - name: xulan
+    interval: 30s
+    rules:
+      - record: xulan:backlog:fresh
+        expr: |
+          max by (queue) (
+            xulan_backlog{job="xulan"}
+            and on (job, instance)
+            (time() - xulan_backlog_last_success_timestamp_seconds{job="xulan"} < 180)
+          )
+
+      - alert: XulanScrapeUnavailable
+        expr: min(up{job="xulan"}) == 0 or absent(up{job="xulan"})
+        for: 2m
+        labels:
+          severity: critical
+        annotations:
+          summary: 序澜监控目标不可达
+          description: 核对本机采集器、服务进程和独立管理端口，检查就绪探针。
+
+      - alert: XulanBacklogSampleStale
+        expr: |
+          count(
+            (up{job="xulan"} == 1)
+            unless on (job, instance)
+            (time() - xulan_backlog_last_success_timestamp_seconds{job="xulan"} < 180)
+          ) > 0
+        for: 2m
+        labels:
+          severity: critical
+        annotations:
+          summary: 序澜积压指标缺失或采样过期
+          description: 检查部署构建、指标注册、数据库和时钟。恢复采样前不要将无数据解读为无积压。
+
+      - alert: XulanBacklogSampleErrors
+        expr: max(increase(xulan_backlog_errors_total{job="xulan"}[10m])) > 1
+        for: 1m
+        labels:
+          severity: warning
+        annotations:
+          summary: 序澜积压采样连续窗口内多次失败
+          description: 排查数据库连接池、索引、只读查询超时及变更记录。
+
+      - alert: XulanNoticesPending
+        expr: xulan:backlog:fresh{queue="notice_pending"} > 0
+        for: 10m
+        labels:
+          severity: warning
+        annotations:
+          summary: 序澜站内通知队列持续非空
+          description: 核对通知发布与恢复调度的消费速度，确认是否为持续高流量。
+
+      - alert: XulanWorkFailed
+        expr: xulan:backlog:fresh{queue=~"notice_failed|delivery_failed"} > 0
+        for: 10m
+        labels:
+          severity: warning
+        annotations:
+          summary: '序澜存在失败记录 {{ $labels.queue }}'
+          description: 通知失败只重试通知。发放失败先复核权限、文件和资格，再按业务入口处理。
+
+      - alert: XulanWorkOverdue
+        expr: xulan:backlog:fresh{queue=~"notice_retry_overdue|preview_stalled|dispatch_overdue|dispatch_stalled|expiry_overdue"} > 0
+        for: 2m
+        labels:
+          severity: critical
+        annotations:
+          summary: '序澜后台任务延迟 {{ $labels.queue }}'
+          description: 核对调度开关、工作线程、租约、时钟与数据库，保留原任务和审批记录。
+
+      - alert: XulanRedisDegraded
+        expr: sum by (operation) (increase(xulan_redis_degradations_total{job="xulan"}[10m])) > 4
+        for: 1m
+        labels:
+          severity: warning
+        annotations:
+          summary: '序澜字典缓存反复降级 {{ $labels.operation }}'
+          description: 检查 Redis 可用性、连接配置及 MySQL 回源负载。不要清空共享缓存。
+
+      - alert: XulanSchedulerErrors
+        expr: sum by (task) (increase(xulan_scheduler_errors_total{job="xulan"}[10m])) > 0
+        for: 1m
+        labels:
+          severity: warning
+        annotations:
+          summary: '序澜调度执行出错 {{ $labels.task }}'
+          description: 在受控日志中核对调度异常及后续轮次，分开检查业务失败记录。
+
+      - alert: XulanSchedulerSilent
+        expr: |
+          max by (task) (increase(xulan_scheduler_seconds_count{job="xulan",task!="cleanup"}[5m])) == 0
+          or (
+            max by (task) (increase(xulan_scheduler_seconds_count{job="xulan",task="cleanup"}[90m])) == 0
+            and on (task) max by (task) (xulan_scheduler_seconds_count{job="xulan",task="cleanup"} offset 90m)
+          )
+        for: 5m
+        labels:
+          severity: critical
+        annotations:
+          summary: '序澜调度无完成记录 {{ $labels.task }}'
+          description: 核对是否至少有一个实例启用调度，检查阻塞、长任务及实际轮询间隔。
+
+      - alert: XulanSchedulerSlow
+        expr: |
+          (
+            sum by (task) (rate(xulan_scheduler_seconds_sum{job="xulan",task!="cleanup"}[10m]))
+            /
+            sum by (task) (rate(xulan_scheduler_seconds_count{job="xulan",task!="cleanup"}[10m]))
+          ) > 10
+        for: 5m
+        labels:
+          severity: warning
+        annotations:
+          summary: '序澜调度平均耗时偏高 {{ $labels.task }}'
+          description: 检查数据库等待、单轮处理规模和积压趋势。
